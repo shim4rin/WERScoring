@@ -1,0 +1,272 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                     CORDOVA QUICK REFERENCE CARD                              ║
+║                    WER Scoring App - File Operations                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ INITIAL SETUP COMMANDS                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  # Install Cordova globally
+  npm install -g cordova
+
+  # Add platforms
+  cordova platform add android
+  cordova platform add ios
+  cordova platform add browser
+
+  # Install required plugins
+  cordova plugin add cordova-plugin-file
+  cordova plugin add cordova-plugin-device
+  cordova plugin add https://github.com/ihadeed/cordova-filechooser.git
+  cordova plugin add cordova-plugin-x-socialsharing
+  cordova plugin add cordova-plugin-x-toast
+  
+  # NOTE: DO NOT install cordova-plugin-whitelist (deprecated, causes build errors)
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ BUILD & RUN COMMANDS                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  # Test in browser (recommended for development)
+  cordova run browser
+  cordova run browser --livereload
+
+  # Build for Android
+  cordova build android                    # Debug build
+  cordova build android --release          # Release build
+  cordova run android                      # Build and run on device
+  cordova emulate android                  # Run in emulator
+
+  # Build for iOS
+  cordova build ios
+  cordova run ios
+  cordova emulate ios
+
+  # Clean build (when things break)
+  cordova clean
+  cordova build android --clean
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ DEBUGGING COMMANDS                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  # View Android device logs
+  adb logcat | grep "FileHandler"
+  adb logcat | grep -i cordova
+  adb logcat | grep "chromium"
+
+  # List connected devices
+  adb devices
+
+  # Check plugin installation
+  cordova plugin list
+  cordova platform list
+
+  # Verbose build output
+  cordova build android --verbose
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING COMMANDS                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  # Reset everything
+  cordova platform remove android
+  cordova platform remove ios
+  cordova plugin remove --all
+  cordova platform add android
+  # ... reinstall plugins ...
+
+  # Fix Android build issues
+  cordova platform remove android
+  cordova platform add android
+  cordova build android --clean
+
+  # Update plugins
+  cordova plugin update
+
+  # Check Cordova environment
+  cordova requirements
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FILE LOCATIONS                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  # Web files
+  www/
+
+  # Config file
+  config.xml
+
+  # Android APK output
+  platforms/android/app/build/outputs/apk/debug/app-debug.apk
+  platforms/android/app/build/outputs/apk/release/app-release.apk
+
+  # iOS Xcode project
+  platforms/ios/WER Scoring.xcworkspace
+
+  # Plugins directory
+  plugins/
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FILEHANDLER.JS API REFERENCE                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Export CSV:
+  ───────────
+  window.fileHandler.exportCSV(dataArray, filename)
+    .then(result => console.log('Success:', result))
+    .catch(error => console.error('Error:', error));
+
+  Example:
+  ───────
+  const data = [
+    { team: 'A', score: 100 },
+    { team: 'B', score: 95 }
+  ];
+  fileHandler.exportCSV(data, 'scores.csv');
+
+  Export JSON:
+  ────────────
+  window.fileHandler.exportJSON(dataObject, filename)
+    .then(result => console.log('Success:', result))
+    .catch(error => console.error('Error:', error));
+
+  Example:
+  ───────
+  const preset = {
+    name: 'My Preset',
+    tasks: [...]
+  };
+  fileHandler.exportJSON(preset, 'preset.json');
+
+  Import JSON:
+  ────────────
+  window.fileHandler.importJSON()
+    .then(result => {
+      console.log('Imported:', result.data);
+      console.log('Filename:', result.filename);
+    })
+    .catch(error => console.error('Error:', error));
+
+  Show Toast:
+  ───────────
+  window.fileHandler.showToast('Message here', 3000);
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ INTEGRATION CHECKLIST                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ☐ 1. Install Node.js and Cordova CLI
+  ☐ 2. Set up Android Studio / Xcode
+  ☐ 3. Set environment variables (ANDROID_HOME, JAVA_HOME)
+  ☐ 4. Create/initialize Cordova project
+  ☐ 5. Copy web files to www/ folder
+  ☐ 6. Copy config.xml to project root
+  ☐ 7. Add fileHandler.js to www/ folder
+  ☐ 8. Update index.html to include fileHandler.js
+  ☐ 9. Add platforms (android, ios, browser)
+  ☐ 10. Install all required plugins
+  ☐ 11. Test in browser (cordova run browser)
+  ☐ 12. Integrate fileHandler functions into app.js
+  ☐ 13. Test CSV export functionality
+  ☐ 14. Test JSON export functionality
+  ☐ 15. Test JSON import functionality
+  ☐ 16. Build for Android
+  ☐ 17. Test on Android device
+  ☐ 18. Grant storage permissions
+  ☐ 19. Verify file operations work on device
+  ☐ 20. Build release version
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ COMMON ERRORS & SOLUTIONS                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Error: "cannot find symbol: class Whitelist"
+  Solution: cordova plugin remove cordova-plugin-whitelist
+           cordova clean
+           cordova platform remove android
+           cordova platform add android
+           cordova build android
+           (See FIX_BUILD_ERROR.md for details)
+
+  Error: "ANDROID_HOME not set"
+  Solution: Set environment variable to Android SDK location
+           Windows: C:\Users\YourName\AppData\Local\Android\Sdk
+
+  Error: "fileChooser is not defined"
+  Solution: cordova plugin add https://github.com/ihadeed/cordova-filechooser.git
+           Or use alternative: cordova plugin add cordova-plugin-chooser
+
+  Error: "Failed to write file"
+  Solution: Check storage permissions in Android settings
+           Settings → Apps → WER Scoring → Permissions → Storage
+
+  Error: "No Java files found"
+  Solution: cordova platform remove android
+           cordova platform add android
+
+  Error: Build fails after adding plugin
+  Solution: cordova clean
+           cordova build android --clean
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TESTING WORKFLOW                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Development Phase:
+  ──────────────────
+  1. Make changes to web files (HTML/JS/CSS)
+  2. Test in browser: cordova run browser
+  3. Check browser console for errors (F12)
+  4. Iterate until working
+
+  Device Testing Phase:
+  ─────────────────────
+  1. Build for platform: cordova build android
+  2. Run on device: cordova run android
+  3. Check device logs: adb logcat | grep "FileHandler"
+  4. Test all file operations
+  5. Verify files are saved correctly
+
+  Release Phase:
+  ──────────────
+  1. Clean build: cordova clean
+  2. Build release: cordova build android --release
+  3. Sign APK (if needed)
+  4. Test release build thoroughly
+  5. Distribute
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ USEFUL LINKS                                                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Cordova Docs:     https://cordova.apache.org/docs/en/latest/
+  File Plugin:      https://cordova.apache.org/docs/en/latest/reference/
+                    cordova-plugin-file/
+  Android Studio:   https://developer.android.com/studio
+  Xcode:            https://developer.apple.com/xcode/
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ KEY FILES IN YOUR PROJECT                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  config.xml                    → Cordova configuration
+  package.json                  → npm dependencies
+  www/fileHandler.js           → File operations module
+  www/app.js                   → Your app logic
+  www/index.html               → Main HTML file
+  integration-snippets.js      → Code examples to copy into app.js
+  SETUP_GUIDE.md              → Detailed setup instructions
+  CORDOVA_FILE_INTEGRATION.md → API documentation
+
+════════════════════════════════════════════════════════════════════════════════
+
+                    Quick Start (3 commands):
+
+                    1. cordova platform add android
+                    2. cordova plugin add cordova-plugin-file
+                    3. cordova run browser
+
+════════════════════════════════════════════════════════════════════════════════
+

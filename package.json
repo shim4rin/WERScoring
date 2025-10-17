@@ -1,0 +1,32 @@
+{
+  "name": "wer-scoring-app",
+  "version": "1.0.0",
+  "description": "World Educational Robotics Competition Scoring Application",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "wer",
+    "robotics",
+    "scoring",
+    "cordova",
+    "mobile"
+  ],
+  "author": "WER Team",
+  "license": "MIT",
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-file": {},
+      "cordova-plugin-device": {},
+      "cordova-plugin-whitelist": {},
+      "cordova-plugin-splashscreen": {},
+      "cordova-plugin-statusbar": {}
+    },
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  }
+}
+
